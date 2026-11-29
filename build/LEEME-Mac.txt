@@ -1,0 +1,32 @@
+EDWARD para Mac
+===============
+
+¿Qué archivo abro?
+  • Mac con chip Apple (M1, M2, M3, M4…)  →  EDWARD-1.0.0-mac-arm64.dmg
+  • Mac con procesador Intel               →  EDWARD-1.0.0-mac-x64.dmg
+  (Para saberlo: menú  → "Acerca de este Mac". Si pone "Chip Apple M…", es el arm64.)
+
+Instalar
+  1. Haz doble clic en el .dmg que te toca.
+  2. Arrastra el icono de EDWARD a la carpeta "Aplicaciones".
+  3. Abre la carpeta Aplicaciones, haz CLIC DERECHO sobre EDWARD → "Abrir" → "Abrir".
+     (Sólo la primera vez. Sale un aviso porque la app no está firmada por Apple.)
+
+Si dice que "EDWARD está dañado" o "no se puede abrir"
+  Abre la app "Terminal" (búscala con Cmd + Espacio), pega esto y pulsa Enter:
+
+      xattr -cr /Applications/EDWARD.app
+
+  Después vuelve a abrir EDWARD. No está dañada: es la protección de macOS
+  para apps descargadas de internet sin firma de Apple.
+  En macOS recientes también puedes ir a Ajustes del Sistema → Privacidad y
+  seguridad → bajar hasta el aviso de EDWARD → "Abrir igualmente".
+
+Primer uso
+  • Cuando macOS pregunte por el micrófono, la cámara o el control de otras apps,
+    pulsa "Permitir" (si no, Eduardo no podrá oírte ni abrir apps).
+  • En Inicio → "Configuración rápida" pega una clave gratuita de Groq
+    (https://console.groq.com/keys) para poder hablar con Eduardo.
+    Opcional: una clave de ElevenLabs para una voz más natural.
+
+Requisitos: macOS 12 (Monterey) o posterior.
