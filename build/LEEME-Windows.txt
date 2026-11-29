@@ -1,0 +1,12 @@
+﻿EDWARD para Windows
+===================
+
+1. Descomprime este ZIP y haz doble clic en "EDWARD Setup 1.0.0.exe".
+2. Si aparece "Windows protegió su PC", pulsa "Más información" y luego
+   "Ejecutar de todas formas" (sale porque el instalador no está firmado; es normal).
+3. Sigue el asistente. Al terminar tendrás EDWARD en el escritorio.
+4. Abre EDWARD y en Inicio → "Configuración rápida" pega una clave gratuita de Groq
+   (https://console.groq.com/keys) para poder hablar con Eduardo.
+   Opcional: una clave de ElevenLabs para una voz más natural.
+
+Requisitos: Windows 10 u 11 de 64 bits.

@@ -1,0 +1,45 @@
+# Compila EDWARD para Windows (.exe) y macOS (.dmg / .zip) en los servidores de GitHub.
+# Uso: sube el proyecto a un repositorio de GitHub → pestaña "Actions" → "Compilar EDWARD" → "Run workflow".
+# Los instaladores aparecen al final de la ejecución, en "Artifacts".
+name: Compilar EDWARD
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            script: dist
+            artifact: EDWARD-Windows
+            files: release/*.exe
+          - os: macos-latest
+            script: dist:mac
+            artifact: EDWARD-macOS
+            files: |
+              release/*.dmg
+              release/*.zip
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run ${{ matrix.script }}
+        env:
+          # Sin certificados se genera una compilación sin firmar (firma ad hoc en Mac).
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: ${{ matrix.files }}
+          if-no-files-found: error

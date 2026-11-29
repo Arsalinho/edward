@@ -1,0 +1,17 @@
+﻿EDWARD — Asistente personal de escritorio para Windows
+
+Antes de instalar, ten en cuenta:
+
+1. EDWARD funciona en tu PC y guarda tus datos (conversaciones, memoria, ajustes) únicamente en tu carpeta de usuario (%APPDATA%\EDWARD).
+
+2. Las claves de API que configures se cifran con el almacén seguro de Windows (DPAPI) y nunca se guardan en texto plano.
+
+3. Cuando uses un proveedor de inteligencia artificial (Anthropic, OpenAI u otro), los mensajes que envíes y los archivos que adjuntes se transmiten a ese proveedor según sus propias condiciones de uso.
+
+4. La cámara y el micrófono sólo se activan cuando tú lo indicas y siempre muestran un indicador visible. EDWARD no graba vídeo ni audio en disco.
+
+5. EDWARD sólo ejecuta acciones del sistema a través de herramientas validadas; las acciones sensibles piden tu confirmación y quedan registradas en el historial de actividad.
+
+6. Las integraciones con Spotify y YouTube usan sus APIs oficiales y requieren tus propias credenciales. Spotify Premium es necesario para controlar la reproducción mediante su API.
+
+El software se proporciona "tal cual", sin garantías de ningún tipo.

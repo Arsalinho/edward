@@ -1,0 +1,63 @@
+﻿appId: com.edward.assistant
+productName: EDWARD
+copyright: Copyright © 2026 EDWARD
+directories:
+  output: release
+  buildResources: build
+files:
+  - out/**
+  - resources/**
+  - package.json
+  - '!**/*.map'
+asarUnpack: []
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  icon: build/icon.ico
+  executableName: EDWARD
+  artifactName: EDWARD Setup ${version}.${ext}
+  requestedExecutionLevel: asInvoker
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  allowElevation: true
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+  shortcutName: EDWARD
+  uninstallDisplayName: EDWARD
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  installerHeaderIcon: build/icon.ico
+  deleteAppDataOnUninstall: false
+  runAfterFinish: true
+  license: build/LICENSE.txt
+  language: '3082'
+mac:
+  # Sólo se puede compilar en macOS (npm run dist:mac o el flujo .github/workflows/build.yml).
+  target:
+    - target: dmg
+      arch: [arm64, x64]
+    - target: zip
+      arch: [arm64, x64]
+  icon: build/icon.png
+  category: public.app-category.productivity
+  artifactName: EDWARD-${version}-mac-${arch}.${ext}
+  darkModeSupport: true
+  # Firma ad hoc: suficiente para ejecutarlo en Apple Silicon. Para distribuirlo sin avisos de
+  # Gatekeeper hace falta un certificado "Developer ID" y notarizar (ver docs/INSTALACION.md).
+  identity: '-'
+  hardenedRuntime: false
+  gatekeeperAssess: false
+  extendInfo:
+    NSMicrophoneUsageDescription: EDWARD usa el micrófono para que puedas hablar con Eduardo y, si lo activas, para oír "Oye Edward".
+    NSCameraUsageDescription: EDWARD usa la cámara sólo cuando la activas en la sección Cámara.
+    NSAppleEventsUsageDescription: EDWARD controla otras apps (abrir, mostrar, cerrar y la música) cuando tú se lo pides.
+    LSApplicationCategoryType: public.app-category.productivity
+dmg:
+  title: EDWARD ${version}
+  artifactName: EDWARD-${version}-mac-${arch}.${ext}
+npmRebuild: false
+electronLanguages: [es, en, en-US]
+

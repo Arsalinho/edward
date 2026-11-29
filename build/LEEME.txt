@@ -1,0 +1,49 @@
+﻿EDWARD 1.0.0 — tu asistente personal con Eduardo, el oso de gominola
+=====================================================================
+
+Contenido de este paquete
+-------------------------
+  • EDWARD Setup 1.0.0.exe     → Instalador para Windows 10/11 (64 bits).
+  • EDWARD-codigo-fuente.zip   → Proyecto completo, para compilar la versión de Mac.
+
+
+WINDOWS
+-------
+1. Ejecuta "EDWARD Setup 1.0.0.exe".
+2. Si Windows SmartScreen avisa ("Windows protegió su PC"), pulsa
+   "Más información" → "Ejecutar de todas formas". Sale porque el instalador
+   no está firmado con un certificado comercial; es normal.
+3. Sigue el asistente. Se crea un acceso directo en el escritorio.
+4. Abre EDWARD y, en Inicio → "Configuración rápida", pega tu clave de Groq
+   (gratis en https://console.groq.com/keys) para activar el chat y la voz.
+   Opcional: clave de ElevenLabs para una voz natural.
+
+Cada persona usa sus propias claves: EDWARD no incluye ninguna.
+
+
+MAC (Apple Silicon e Intel)
+---------------------------
+Apple sólo permite crear la app de Mac en un Mac. Hay dos formas:
+
+  A) En un Mac con Node.js 24 (https://nodejs.org):
+       1. Descomprime EDWARD-codigo-fuente.zip
+       2. Abre Terminal en esa carpeta y ejecuta:
+            npm install
+            npm run dist:mac
+       3. En la carpeta "release" tendrás:
+            EDWARD-1.0.0-mac-arm64.dmg  (Mac con chip M1, M2, M3…)
+            EDWARD-1.0.0-mac-x64.dmg    (Mac con Intel)
+
+  B) Sin Mac, gratis con GitHub:
+       1. Sube el contenido de EDWARD-codigo-fuente.zip a un repositorio de GitHub.
+       2. Pestaña "Actions" → "Compilar EDWARD" → "Run workflow".
+       3. Al terminar, descarga "EDWARD-macOS" en el apartado "Artifacts".
+
+Primera vez en Mac: arrastra EDWARD a Aplicaciones y haz clic derecho → Abrir → Abrir.
+Si macOS dice que "está dañada", abre Terminal y ejecuta:
+     xattr -cr /Applications/EDWARD.app
+(Sale porque la app no está firmada por Apple.) Después concede los permisos de
+micrófono, cámara y control de apps cuando macOS los pida.
+
+
+Más ayuda: docs/INSTALACION.md dentro del código fuente.

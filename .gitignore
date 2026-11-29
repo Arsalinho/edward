@@ -1,0 +1,15 @@
+node_modules/
+out/
+release/
+test-results/
+playwright-report/
+*.log
+.DS_Store
+Thumbs.db
+
+# Archivos personales que no forman parte de EDWARD (el repositorio es público)
+*.mp4
+*.mov
+*.env
+.env*
+.claude/
