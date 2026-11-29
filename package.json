@@ -17,9 +17,9 @@
     "test:watch": "vitest",
     "test:e2e": "npm run build && playwright test",
     "icon": "node scripts/generate-icon.mjs",
-    "dist": "npm run icon && npm run build && electron-builder --win --x64",
-    "dist:dir": "npm run build && electron-builder --win --x64 --dir",
-    "dist:mac": "npm run icon && npm run build && electron-builder --mac"
+    "dist": "npm run icon && npm run build && electron-builder --win --x64 --publish never",
+    "dist:dir": "npm run build && electron-builder --win --x64 --dir --publish never",
+    "dist:mac": "npm run icon && npm run build && electron-builder --mac --publish never"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.14.0",
